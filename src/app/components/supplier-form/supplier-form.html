@@ -1,0 +1,59 @@
+<div
+  class="relative z-20 p-6 bg-white border border-gray-300 rounded-lg shadow-sm bg-card text-card-foreground w-full"
+>
+  <div class="flex flex-col space-y-1.5 mb-6">
+    <h3 class="text-2xl font-semibold leading-none tracking-tight">
+      @if(viewMode){Supplier Details}@else{ Supplier Form }
+    </h3>
+    <p class="text-sm font-normal text-gray-500 text-muted-foreground">
+      @if(viewMode){View the details of the selected supplier}@else{ Complete
+      the fields with the supplier's information. }
+    </p>
+  </div>
+  <form
+    [formGroup]="form"
+    class="grid grid-cols-2 grid-rows-3 gap-4 mx-auto mb-2"
+    [class]="itemToUpdate().id ? 'w-[800px]' : 'w-full'"
+  >
+    @for (item of viewMode ? formItems: formItems.slice(1); track $index) {
+    <div class="mb-2">
+      <label
+        for="{{ item.name }}"
+        class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        >{{ item.label }}</label
+      >
+      <input
+        formControlName="{{ item.name }}"
+        type="{{ item.type }}"
+        id="{{ item.name }}"
+        placeholder="{{ item.placeholder }}"
+        class="flex w-full h-10 px-3 py-2 mt-2 mb-2 text-sm font-normal border border-gray-200 rounded-md border-input bg-background focus-visible:ring-ring focus-visible:ring-offset-2 placeholder:opacity-40"
+        required
+        [readonly]="viewMode"
+      />
+    </div>
+    }
+  </form>
+
+  @if(viewMode || itemToUpdate().id){
+  <app-close-icon
+    (click)="showForm.emit(false)"
+    class="absolute cursor-pointer top-5 right-5"
+  />
+  } @if(!viewMode){
+  <div class="flex flex-col gap-4">
+    <button
+      (click)="sendForm()"
+      class="w-full h-10 px-4 py-2 text-sm font-medium text-white rounded-md cursor-pointer"
+      [ngClass]="{
+        'bg-gray-900': !sendingForm,
+        'bg-[#8B8B8D]': sendingForm
+      }"
+    >
+      @if(sendingForm)
+      {@if(itemToUpdate().id){Updating...}@else{Creating...}}@else
+      {@if(itemToUpdate().id){Update Supplier}@else{Create Supplier}}
+    </button>
+  </div>
+  }
+</div>

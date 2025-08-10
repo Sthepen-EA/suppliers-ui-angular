@@ -1,0 +1,107 @@
+<div
+  class="relative overflow-x-auto border border-gray-200 rounded-lg shadow-md sm:rounded-lg"
+>
+  <div class="flex flex-col p-6 pb-2">
+    <h3 class="text-2xl font-semibold">Historial de Proveedores</h3>
+    <p class="text-sm text-gray-500 mt-1.5">Todos los proveedores insertados</p>
+
+    <div
+      class="flex items-center w-full px-2 mt-6 text-gray-500 border border-gray-300 rounded-md border-input bg-background my-4"
+    >
+      <app-search-icon />
+
+      <input
+        class="flex w-full h-10 px-3 py-2 text-sm outline-none"
+        placeholder="Search for suppliers by name, website, address or country"
+        type="search"
+        value=""
+        (input)="searchTerm.set($any($event.target).value)"
+      />
+    </div>
+  </div>
+
+  <div class="max-h-[57vh] overflow-y-auto">
+    <table class="w-full text-sm text-left border-t border-gray-200">
+      <thead class="sticky top-0 z-10 text-xs uppercase bg-white">
+        <tr class="hover:bg-gray-50 text-[#71717A] border-b border-gray-200">
+          <th scope="col" class="px-6 py-4 text-center">Business Name</th>
+          <th scope="col" class="px-6 py-4 text-center">Website</th>
+          <th scope="col" class="px-6 py-4 text-center">Address</th>
+          <th scope="col" class="px-6 py-4 text-center">Country</th>
+          <th scope="col" class="px-6 py-4 text-center">Last edited</th>
+          <th scope="col" class="px-6 py-4 text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of filteredSuppliers(); track $index) {
+        <tr class="bg-white border-b border-gray-200 hover:bg-gray-50">
+          <td class="px-2 text-center py-6">{{ item.businessName }}</td>
+          <td class="px-2 text-center py-6">
+            <a class="underline" href="{{ item.website }}" target="_blank"
+              >{{ item.website }}</a
+            >
+          </td>
+          <td class="px-2 text-center py-6">{{ item.address }}</td>
+          <td class="px-2 text-center py-6">{{ item.country }}</td>
+          <td class="px-2 text-center py-6">
+            {{ item.lastEditedAt | date: "dd/MM/yyyy HH:mm:ss" }}
+          </td>
+
+          <td
+            class="flex gap-2 px-6 py-6 text-right items-center h-full justify-center"
+          >
+            <button
+              (click)="viewItem(item)"
+              class="p-2 bg-white border border-gray-300 rounded-md cursor-pointer hover:bg-gray-100"
+            >
+              <app-lucid-eye />
+            </button>
+            <button
+              (click)="editItem(item)"
+              class="p-2 bg-white border border-gray-300 rounded-md cursor-pointer hover:bg-gray-100"
+            >
+              <app-edit-icon />
+            </button>
+            <button
+              (click)="deleteItem(item)"
+              class="p-2 border border-gray-300 rounded-md cursor-pointer hover:bg-gray-100"
+            >
+              <app-delete-icon />
+            </button>
+            <button
+              (click)="screeningItem(item)"
+              class="p-2 border border-gray-300 rounded-md cursor-pointer hover:bg-gray-100"
+            >
+              <app-lucid-shield />
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+@if(showForm) {
+<div
+  class="fixed top-0 left-0 z-50 w-full h-full p-10 font-medium placeholder:text-gray-400 flex justify-center items-center"
+>
+  <app-supplier-form
+    [itemToUpdate]="itemToUpdate"
+    [viewMode]="viewMode"
+    (showForm)="showForm = $event"
+  />
+
+  <div
+    class="fixed top-0 left-0 z-10 w-full h-full font-medium bg-black cursor-pointer placeholder:text-gray-400 opacity-80"
+    (click)="showForm = false"
+  ></div>
+</div>
+
+} @if(showScreeningTable) {
+<app-scraping-result-table
+  [supplierName]="itemToUpdate().businessName"
+  (hideTable)="showScreeningTable = !$event"
+/>
+}

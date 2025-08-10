@@ -1,0 +1,105 @@
+<div
+  class="fixed top-0 left-0 z-50 w-full h-full p-5 font-medium placeholder:text-gray-400 flex justify-center items-center"
+>
+  <div
+    class="relative z-30 w-[1300px] h-full overflow-x-auto border border-gray-200 rounded-lg shadow-md sm:rounded-lg bg-white p-7"
+  >
+    <div class="h-full overflow-y-auto flex flex-col">
+      <div class="flex flex-col mb-4">
+        <h3 class="text-2xl font-semibold">Screening Provider</h3>
+        <p class="text-sm text-gray-500 mt-1.5 font-normal">
+          Select the source for cross-checking with high-risk lists
+        </p>
+      </div>
+
+      <div class="flex flex-col bg-[#F8FAFC] rounded-sm p-3 mb-3">
+        <p class="text-sm text-black mt-1.5 font-normal">
+          <span class="font-bold"> Supplier to be verified: </span> {{
+          supplierName}}
+        </p>
+      </div>
+
+      <div>
+        <label
+          class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          for="numTramos"
+          >Resource list</label
+        >
+
+        <select
+          formControlName="abutmentType"
+          id="countries"
+          class="flex w-full h-10 px-3 py-2 mt-2 mb-2 text-sm font-normal border border-gray-200 rounded-md border-input bg-background focus-visible:ring-ring focus-visible:ring-offset-2"
+          required
+        >
+          <option value="Offshore Leaks Database" selected disabled>
+            Offshore Leaks Database
+          </option>
+          <option value="The World Bank" disabled>The World Bank</option>
+          <option value="OFAC" disabled>OFAC</option>
+        </select>
+      </div>
+
+      <button
+        (click)="screening()"
+        class="w-full h-10 px-4 py-2 text-sm font-medium text-white rounded-md cursor-pointer mt-2"
+        [ngClass]="{
+        'bg-gray-900': !isLoading,
+        'bg-[#8B8B8D]': isLoading
+      }"
+      >
+        @if(isLoading) {Loading...}@else {Start verification}
+      </button>
+
+      @if(scrapingReponse().hits > 0){
+      <div class="flex flex-col mt-4 bg-[#F8FAFC] rounded-sm p-4">
+        <h3 class="text-xl font-semibold">Verification results</h3>
+        <p class="text-sm text-gray-500 mt-1.5 font-normal">
+          {{ scrapingReponse().hits }} matches were found in the sources
+          consulted.
+        </p>
+      </div>
+
+      <div
+        class="max-h-[57vh] overflow-y-auto border border-gray-200 mt-5 rounded-lg shadow-md"
+      >
+        <table class="w-full text-sm">
+          <thead class="sticky top-0 z-10 text-xs uppercase bg-white">
+            <tr
+              class="hover:bg-gray-50 text-[#71717A] border-b border-gray-200"
+            >
+              <th scope="col" class="px-6 py-4 text-center">Entity</th>
+              <th scope="col" class="px-6 py-4 text-center">Jurisdiction</th>
+              <th scope="col" class="px-6 py-4 text-center">Linked To</th>
+              <th scope="col" class="px-6 py-4 text-center">Data From</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (item of scrapingReponse().results; track $index) {
+            <tr
+              class="bg-white border-b border-gray-200 hover:bg-gray-50 font-normal"
+            >
+              <td class="px-2 text-center py-6">{{ item.entity }}</td>
+              <td class="px-2 text-center py-6">{{ item.jurisdiction }}</td>
+              <td class="px-2 text-center py-6">{{ item.linkedTo }}</td>
+              <td class="px-2 text-center py-6">{{ item.dataFrom}}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </div>
+
+    <app-close-icon
+      (click)="closeTable()"
+      class="absolute cursor-pointer top-5 right-5"
+    />
+  </div>
+
+  <div
+    class="fixed top-0 left-0 z-10 w-full h-full font-medium bg-black cursor-pointer placeholder:text-gray-400 opacity-80"
+    (click)="closeTable()"
+  ></div>
+</div>

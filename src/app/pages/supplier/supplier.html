@@ -1,0 +1,24 @@
+<h1 class="text-2xl font-bold mb-6">Suppliers Page</h1>
+
+<div class="mb-4 rounded-md bg-gray-100 w-fit p-1">
+  <button
+    (click)="showSupplierTable = false"
+    class="cursor-pointer px-3 py-1.5 text-sm font-medium text-gray-500"
+    [ngClass]="{ 'bg-white shadow-2xl text-gray-900 ': !showSupplierTable }"
+  >
+    New Supplier</button
+  ><button
+    class="cursor-pointer px-3 py-1.5 text-sm font-medium text-gray-500"
+    [ngClass]="{ 'bg-white shadow-2xl text-gray-900 ': showSupplierTable }"
+    (click)="showSupplierTable = true"
+  >
+    View Suppliers
+  </button>
+</div>
+
+@if(!showSupplierTable) {
+<app-supplier-form />
+
+} @else {
+<app-supplier-table />
+}
